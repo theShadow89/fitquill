@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Rounded primary square (matches the in-app logo tile). -->
+  <rect x="0" y="0" width="32" height="32" rx="7" ry="7" fill="#10b981"/>
+  <!-- QuillIcon at 24x24, scaled and rotated -12deg to evoke writing motion. -->
+  <g transform="translate(16 16) rotate(-12) translate(-12 -12) scale(0.85)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Vane (feather body) -->
+    <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/>
+    <!-- Rachis (spine) extending past the body to the writing tip -->
+    <line x1="16" x2="2" y1="8" y2="22"/>
+    <!-- Mid-feather barb division -->
+    <line x1="17.5" x2="9" y1="15" y2="15"/>
+    <!-- Writing trace: ECG-style spike + valley emerging from the tip -->
+    <path d="M2.5 22 L4 22 L5 18.5 L6 23 L7 22 L10 22"/>
+  </g>
+</svg>

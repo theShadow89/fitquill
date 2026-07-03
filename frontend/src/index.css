@@ -1,0 +1,148 @@
+@import url("https://rsms.me/inter/inter.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 161 94% 30%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 161 94% 30%;
+    --radius: 0.6rem;
+    --sidebar: 240 4.8% 97%;
+    --sidebar-foreground: 240 5.9% 10%;
+  }
+
+  .dark {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 7%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 7%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 158 64% 52%;
+    --primary-foreground: 240 10% 4%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 158 64% 52%;
+    --sidebar: 240 10% 6%;
+    --sidebar-foreground: 240 5% 80%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    @apply h-full;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* uPlot tuning */
+.u-axis { color: hsl(var(--muted-foreground)); }
+.u-legend { color: hsl(var(--foreground)); background: transparent; }
+.u-tooltip { color: hsl(var(--foreground)); background: hsl(var(--card)); border: 1px solid hsl(var(--border)); }
+
+/* Visible selection rectangle while drag-zooming. uPlot's default is an
+   invisible div; we give it a subtle fill + dashed border that works in both
+   light and dark. */
+.u-select {
+  background: hsl(var(--primary) / 0.12);
+  border: 1px dashed hsl(var(--primary) / 0.65);
+  border-top: none;
+  border-bottom: none;
+  pointer-events: none;
+}
+.dark .u-select {
+  background: hsl(var(--primary) / 0.18);
+  border-color: hsl(var(--primary) / 0.75);
+}
+
+/* Crosshair cursor line. The X line is what we sync across charts and the
+   GPS map, so we make it a touch more prominent than the Y line. */
+.u-cursor-x { border-left: 1px solid hsl(var(--primary) / 0.85); border-right: none; }
+.u-cursor-y { border-top: 1px dashed hsl(var(--foreground) / 0.30); border-bottom: none; }
+.dark .u-cursor-x { border-left-color: hsl(var(--primary) / 0.95); }
+/* Live legend: render values in a row with comfortable spacing. */
+.u-legend .u-series { padding: 0 6px; }
+.u-legend .u-series .u-marker { margin-right: 4px; }
+.u-legend .u-series .u-label { color: hsl(var(--muted-foreground)); }
+.u-legend .u-series .u-value { color: hsl(var(--foreground)); font-variant-numeric: tabular-nums; }
+
+/* MapLibre integration with our theme. Default styling is white-on-white in
+   dark mode and the popup text is too small. */
+.maplibregl-ctrl-group {
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15) !important;
+}
+.maplibregl-ctrl-group button {
+  background: transparent !important;
+  color: hsl(var(--foreground)) !important;
+}
+.maplibregl-ctrl-group button:hover {
+  background: hsl(var(--muted)) !important;
+}
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid hsl(var(--border)) !important;
+}
+/* Filter the white-on-transparent built-in icons so they're visible in dark. */
+.dark .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(0.92);
+}
+.maplibregl-ctrl-attrib {
+  background: hsl(var(--card) / 0.85) !important;
+  color: hsl(var(--muted-foreground)) !important;
+  font-size: 10px !important;
+}
+.maplibregl-ctrl-attrib a { color: hsl(var(--foreground)) !important; }
+.maplibregl-ctrl-scale {
+  background: hsl(var(--card) / 0.85) !important;
+  border-color: hsl(var(--foreground) / 0.5) !important;
+  color: hsl(var(--foreground)) !important;
+  font-size: 10px !important;
+}
+
+.fit-quill-popup .maplibregl-popup-content {
+  background: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+  padding: 8px 10px !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+}
+.fit-quill-popup .maplibregl-popup-tip { display: none !important; }

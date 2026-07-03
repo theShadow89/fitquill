@@ -1,0 +1,42 @@
+# Env
+.env
+.env.local
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# TypeScript build artifacts
+*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local / un-anonymized FIT files. Only files produced by
+# tests/anonymize_fixture.py are safe to commit under tests/fixtures/.
+*.local.fit
+backend/tests/fixtures/raw/
+
+# Claude Code: local memory seeds contain personal preferences, not for public repo
+.claude/memory-seed/
+.claude/settings.local.json
